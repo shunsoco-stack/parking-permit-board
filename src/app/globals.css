@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* 基本文字と配色 */
+:root {
+  --ink: #182b29;
+  --muted: #536964;
+  --background: #f2f6f4;
+  --panel: #ffffff;
+  --line: #d9e5df;
+  --teal: #116551;
+  --teal-dark: #173633;
+  --red: #9d3433;
+  --focus: #137e69;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled),
+label[for] {
+  cursor: pointer;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[tabindex="0"] {
+  outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+}
+
+h1,
+h2,
+h3,
+p,
+td,
+dd {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.18rem;
+  font-weight: 750;
+}
+
+/* 共通パネルと操作 */
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 4px 12px #213c3107;
+}
+
+.button,
+.text-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button {
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button-primary {
+  background: var(--teal);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #094d3e;
+}
+
+.button-secondary {
+  border-color: #cbdcd4;
+  background: #fff;
+  color: #24564a;
+}
+
+.button-secondary:hover:not(:disabled),
+.text-link:hover {
+  background: #edf7f2;
+}
+
+.button-danger {
+  background: #a23733;
+  color: white;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #802a27;
+}
+
+.button-quiet-danger {
+  border-color: #ead6d4;
+  background: #fff;
+  color: var(--red);
+}
+
+.button-quiet-danger:hover:not(:disabled) {
+  background: #fff0ee;
+}
+
+.text-link {
+  padding-inline: 7px;
+  border-radius: 6px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.action-group,
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 23px;
+}
+
+.page-heading p {
+  margin-top: 9px;
+  color: var(--muted);
+}
+
+.empty-state {
+  padding: 30px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.message {
+  margin-block: 12px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.error-message {
+  border-color: #efd2ce;
+  background: #fff3f0;
+  color: #842824;
+}
+
+.success-message {
+  border-color: #c1dfd2;
+  background: #edf8f1;
+  color: #14543d;
+}
+
+.message a,
+.about-panel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 550px) {
+  .page-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+}
